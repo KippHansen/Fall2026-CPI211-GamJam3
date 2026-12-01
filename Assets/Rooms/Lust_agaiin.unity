@@ -10255,6 +10255,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!20 &452029495 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 2778778633409796376, guid: 9984b9eb267919d489d4171a725f7449, type: 3}
+  m_PrefabInstance: {fileID: 70734611}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &488480724
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10854,8 +10859,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bow
   arrowPrefab: {fileID: 5086551498492662827, guid: d4e9b37312f3d78448f6401ac0fc284a, type: 3}
   firePoint: {fileID: 1200397264}
+  aimCamera: {fileID: 452029495}
   shootForce: 35
   fireCooldown: 0.4
+  maxAimDistance: 100
+  aimIgnoreLayers:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!1 &901917722
 GameObject:
   m_ObjectHideFlags: 0
