@@ -14,10 +14,10 @@ OcclusionCullingSettings:
 RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
-  m_Fog: 0
-  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-  m_FogMode: 3
-  m_FogDensity: 0.01
+  m_Fog: 1
+  m_FogColor: {r: 0.18689924, g: 0.19459413, b: 0.3962264, a: 1}
+  m_FogMode: 2
+  m_FogDensity: 0.02
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
@@ -3132,7 +3132,7 @@ MonoBehaviour:
   quiet: {r: 1, g: 1, b: 1, a: 1}
   loud: {r: 1, g: 0, b: 0, a: 1}
   alarmAudio: {fileID: 475032120}
-  MashE: {fileID: 0}
+  MashE: {fileID: 903006175}
 --- !u!82 &475032120
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3153,11 +3153,11 @@ AudioSource:
   Spatialize: 0
   SpatializePostEffects: 0
   Priority: 128
-  DopplerLevel: 1
+  DopplerLevel: 0
   MinDistance: 1
-  MaxDistance: 500
+  MaxDistance: 200
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -3190,7 +3190,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -3249,7 +3249,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 2, z: 1}
+  m_Size: {x: 1.5, y: 2.5, z: 1.5}
   m_Center: {x: -0.0000019073485, y: 0.77229315, z: 0.0007248222}
 --- !u!1001 &502255750
 PrefabInstance:
@@ -11184,7 +11184,7 @@ MonoBehaviour:
   quiet: {r: 1, g: 1, b: 1, a: 1}
   loud: {r: 1, g: 0, b: 0, a: 1}
   alarmAudio: {fileID: 1592366132}
-  MashE: {fileID: 0}
+  MashE: {fileID: 903006175}
 --- !u!82 &1592366132
 AudioSource:
   m_ObjectHideFlags: 0
@@ -11196,7 +11196,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 178054c50266d4e4e81e76da958858f6, type: 3}
+  m_Resource: {fileID: 8300000, guid: 6d5bed248ef73b14eb92afc9ade6a08e, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -11205,11 +11205,11 @@ AudioSource:
   Spatialize: 0
   SpatializePostEffects: 0
   Priority: 128
-  DopplerLevel: 1
+  DopplerLevel: 0
   MinDistance: 1
-  MaxDistance: 500
+  MaxDistance: 200
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -11242,7 +11242,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -14168,7 +14168,7 @@ MonoBehaviour:
   quiet: {r: 1, g: 1, b: 1, a: 1}
   loud: {r: 1, g: 0, b: 0, a: 1}
   alarmAudio: {fileID: 1887005369}
-  MashE: {fileID: 0}
+  MashE: {fileID: 903006175}
 --- !u!82 &1887005369
 AudioSource:
   m_ObjectHideFlags: 0
@@ -14189,11 +14189,11 @@ AudioSource:
   Spatialize: 0
   SpatializePostEffects: 0
   Priority: 128
-  DopplerLevel: 1
+  DopplerLevel: 0
   MinDistance: 1
-  MaxDistance: 500
+  MaxDistance: 200
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -14226,7 +14226,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -14285,7 +14285,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 2, z: 1}
+  m_Size: {x: 1.5, y: 2.5, z: 1.5}
   m_Center: {x: -0.0000019073485, y: 0.77229315, z: 0.0007248222}
 --- !u!1001 &1900405005
 PrefabInstance:

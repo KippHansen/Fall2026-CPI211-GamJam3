@@ -1,6 +1,7 @@
 
 
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Sloth_alarm_script : MonoBehaviour
 {
@@ -46,6 +47,10 @@ public class Sloth_alarm_script : MonoBehaviour
 
     void Update()
     {
+        if(leaderClock && Input.GetKeyDown(KeyCode.R))
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
         if(leaderClock && !activeRinging())
         {
             countdown -= Time.deltaTime;
