@@ -61,38 +61,44 @@ public class player_controller : MonoBehaviour
     }
 
         #region Handles Jumping
-        if (Input.GetButton("Jump") && can_move && character_controller.isGrounded)
+        if (character_controller.isGrounded)
         {
-            controller.SetTrigger("Jump");
-            move_direction.y = jump_power;
-        
+            // Keep a slight downward force so isGrounded stays reliably true
+            if (movementDirectionY < 0)
+                movementDirectionY = -2f;
+
+            if (Input.GetButton("Jump") && can_move)
+            {
+                controller.SetTrigger("Jump");
+                movementDirectionY = jump_power;
+            }
         }
         else
         {
-            move_direction.y = movementDirectionY;
+            movementDirectionY -= gravity * Time.deltaTime;
         }
 
-        if (!character_controller.isGrounded)
-        {
-            move_direction.y -= gravity * Time.deltaTime;
-        }
+        move_direction.y = movementDirectionY;
+        #endregion
+
+        // Move FIRST so character_controller.isGrounded updates for this frame
+        character_controller.Move(move_direction * Time.deltaTime);
+
         if (controller != null)
         {
-            controller.SetBool("isGrounded", character_controller.isGrounded);
+            bool grounded = character_controller.isGrounded;
+            controller.SetBool("isGrounded", grounded);
 
-            if (!character_controller.isGrounded)
+            if (!grounded)
             {
-                // Force running to false while in mid-air so falling takes priority
-                controller.SetBool("IsRunning", false); 
+                controller.SetBool("IsRunning", false);
                 controller.SetBool("IsWalking", false);
             }
         }
 
-        #endregion
 
         #region Handles Rotation
-        character_controller.Move(move_direction * Time.deltaTime);
-
+        
         if (can_move)
         {
             rotation_x += -Input.GetAxis("Mouse Y") * look_speed;
