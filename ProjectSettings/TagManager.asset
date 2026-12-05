@@ -6,6 +6,7 @@ TagManager:
   tags:
   - UITrigger
   - toothbrush
+  - Mirror
   layers:
   - Default
   - TransparentFX
