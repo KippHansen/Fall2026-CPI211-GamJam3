@@ -90,6 +90,7 @@
     <Compile Include="Assets\Scripts\Move_level.cs" />
     <Compile Include="Assets\Scripts\envy\EnvyTrapTrigger.cs" />
     <Compile Include="Assets\Scripts\nonspecific\Devtools.cs" />
+    <Compile Include="Assets\HardCourseDeath.cs" />
     <Compile Include="Assets\Scripts\nonspecific\PlayerHealth.cs" />
     <Compile Include="Assets\Scripts\nonspecific\win_plane.cs" />
     <Compile Include="Assets\Scripts\Pride\door_pride.cs" />
