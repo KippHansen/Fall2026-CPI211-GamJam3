@@ -995,11 +995,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9984b9eb267919d489d4171a725f7449, type: 3}
---- !u!95 &194562326 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 4138783169910026402, guid: 9984b9eb267919d489d4171a725f7449, type: 3}
-  m_PrefabInstance: {fileID: 194562325}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &194562327 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7526363430943032876, guid: 9984b9eb267919d489d4171a725f7449, type: 3}
@@ -3405,6 +3400,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 998187503}
   m_CullTransparentMesh: 1
+--- !u!95 &1021065496 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 4138783169910026402, guid: 9984b9eb267919d489d4171a725f7449, type: 3}
+  m_PrefabInstance: {fileID: 118004935}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1055404337
 GameObject:
   m_ObjectHideFlags: 0
@@ -6765,7 +6765,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GhostRunner
   playerTransform: {fileID: 194562327}
-  ghostAnimator: {fileID: 194562326}
+  ghostAnimator: {fileID: 1021065496}
   xOffset: 13
   zLeadDistance: 1.5
   smoothTime: 0.08

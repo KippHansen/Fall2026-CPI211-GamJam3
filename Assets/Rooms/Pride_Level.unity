@@ -5197,6 +5197,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: UIManager
       objectReference: {fileID: 0}
+    - target: {fileID: 3550466720973406888, guid: 6d6a12c21be3a46e08f4f4748e9890db, type: 3}
+      propertyPath: sfxSlider
+      value: 
+      objectReference: {fileID: 1155785890}
+    - target: {fileID: 3550466720973406888, guid: 6d6a12c21be3a46e08f4f4748e9890db, type: 3}
+      propertyPath: musicSlider
+      value: 
+      objectReference: {fileID: 3671502}
+    - target: {fileID: 3550466720973406888, guid: 6d6a12c21be3a46e08f4f4748e9890db, type: 3}
+      propertyPath: masterSlider
+      value: 
+      objectReference: {fileID: 1149860907}
+    - target: {fileID: 3550466720973406888, guid: 6d6a12c21be3a46e08f4f4748e9890db, type: 3}
+      propertyPath: cameraDropdown
+      value: 
+      objectReference: {fileID: 1323464549}
     - target: {fileID: 5079125088510359368, guid: 6d6a12c21be3a46e08f4f4748e9890db, type: 3}
       propertyPath: PauseMenu
       value: 
