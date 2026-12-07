@@ -971,7 +971,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 626225498204825914, guid: be3558f7ef7484da094329359f484914, type: 3}
       propertyPath: nextSceneName
-      value: Gluttony_Level
+      value: Lust_Level
       objectReference: {fileID: 0}
     - target: {fileID: 1540301538379458430, guid: be3558f7ef7484da094329359f484914, type: 3}
       propertyPath: m_LocalScale.x
