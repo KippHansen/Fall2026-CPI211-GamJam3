@@ -10,7 +10,6 @@ public class player_controller : MonoBehaviour
     [Header("Cameras")]
     public Camera player_camera;
     public Camera third_person_camera;
-    public KeyCode switch_camera_key = KeyCode.L;
 
     [Header("Movement Settings")]
     public float walk_speed;
@@ -35,13 +34,14 @@ public class player_controller : MonoBehaviour
     public float camera_collision_radius = 0.25f;
     public float min_camera_distance = 0.6f;
     public float camera_collision_smooth = 15f;
+
     Vector3 move_direction = Vector3.zero;
     float rotation_x = 0;
     float tp_yaw = 0f;
     float tp_pitch = 15f;
     float current_tp_distance;
     public bool can_move = true;
-    private bool is_first_person = false;
+    private bool is_first_person = true;
     CharacterController character_controller;
 
     void Start()
@@ -52,16 +52,17 @@ public class player_controller : MonoBehaviour
         Cursor.visible = false;
         tp_yaw = transform.eulerAngles.y;
         current_tp_distance = third_person_distance;
-        SetCameraMode(false);
     }
+    
 
     void Update()
     {
         if (Time.timeScale == 0f) return;
-        if (Input.GetKeyDown(switch_camera_key))
+
+        // Automatically matches whichever camera your Settings menu enables
+        if (player_camera != null)
         {
-            is_first_person = !is_first_person;
-            SetCameraMode(is_first_person);
+            is_first_person = player_camera.enabled && player_camera.gameObject.activeInHierarchy;
         }
 
         #region Handles Movement
@@ -201,36 +202,6 @@ public class player_controller : MonoBehaviour
 
             third_person_camera.transform.position = pivotPosition + (direction * current_tp_distance);
             third_person_camera.transform.LookAt(pivotPosition);
-        }
-    }
-
-    private void SetCameraMode(bool useFirstPerson)
-    {
-        if (player_camera != null)
-        {
-            player_camera.enabled = useFirstPerson;
-            AudioListener fpListener = player_camera.GetComponent<AudioListener>();
-            if (fpListener != null) fpListener.enabled = useFirstPerson;
-        }
-
-        if (third_person_camera != null)
-        {
-            third_person_camera.enabled = !useFirstPerson;
-            AudioListener tpListener = third_person_camera.GetComponent<AudioListener>();
-            if (tpListener != null) tpListener.enabled = !useFirstPerson;
-        }
-
-        if (useFirstPerson)
-        {
-            transform.rotation = Quaternion.Euler(0f, tp_yaw, 0f);
-            rotation_x = 0f;
-            if (player_camera != null) player_camera.transform.localRotation = Quaternion.identity;
-        }
-        else
-        {
-            tp_yaw = transform.eulerAngles.y;
-            tp_pitch = 15f;
-            current_tp_distance = third_person_distance;
         }
     }
 }
