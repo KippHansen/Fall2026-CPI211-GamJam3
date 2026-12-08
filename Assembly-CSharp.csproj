@@ -62,6 +62,7 @@
     <Compile Include="Assets/Scripts/Wrath/Door_Trigger.cs" />
     <Compile Include="Assets/Scripts/User Interface/Score_script.cs" />
     <Compile Include="Assets/Scripts/Pride/bad_ending_exit.cs" />
+    <Compile Include="Assets/Scripts/Wrath/Dialogue_script.cs" />
     <Compile Include="Assets/Scripts/nonspecific/Interactions/PlayerInteractions.cs" />
     <Compile Include="Assets/Scripts/User Interface/ScoreBoard.cs" />
     <Compile Include="Assets/Scripts/Greed/Old Chest/ChestEmpty.cs" />
@@ -69,7 +70,6 @@
     <Compile Include="Assets/Scripts/nonspecific/death_plane.cs" />
     <Compile Include="Assets/Scripts/nonspecific/overtheshoulder.cs" />
     <Compile Include="Assets/Aly3D/ElementKeys/Demo/Scripts/RotateMe.cs" />
-    <Compile Include="Assets/Scripts/User Interface/Dialogue_script.cs" />
     <Compile Include="Assets/Scripts/Pride/key_pride.cs" />
     <Compile Include="Assets/Scripts/sloth/Sloth_dog_Script.cs" />
     <Compile Include="Assets/Scripts/User Interface/MainMenu.cs" />
@@ -108,6 +108,7 @@
     <Compile Include="Assets/Scripts/nonspecific/player_spawner.cs" />
     <Compile Include="Assets/Building assets/SnoozyRat/_Shared Assets/Demo Assets/Scripts/SR_DemoCharacterRotator.cs" />
     <Compile Include="Assets/Scripts/nonspecific/player_controller.cs" />
+    <Compile Include="Assets/Scripts/lust/Lust_win.cs" />
     <Compile Include="Assets/Scripts/sloth/Sloth_Conveyor_belt.cs" />
   </ItemGroup>
   <ItemGroup>
