@@ -106,9 +106,9 @@
     <Compile Include="Assets/Scripts/envy/GhostRunner.cs" />
     <Compile Include="Assets/Scripts/Greed/Old Chest/GreedTrapChest.cs" />
     <Compile Include="Assets/Scripts/nonspecific/player_spawner.cs" />
+    <Compile Include="Assets/Scripts/lust/LevelManager.cs" />
     <Compile Include="Assets/Building assets/SnoozyRat/_Shared Assets/Demo Assets/Scripts/SR_DemoCharacterRotator.cs" />
     <Compile Include="Assets/Scripts/nonspecific/player_controller.cs" />
-    <Compile Include="Assets/Scripts/lust/Lust_win.cs" />
     <Compile Include="Assets/Scripts/sloth/Sloth_Conveyor_belt.cs" />
   </ItemGroup>
   <ItemGroup>
