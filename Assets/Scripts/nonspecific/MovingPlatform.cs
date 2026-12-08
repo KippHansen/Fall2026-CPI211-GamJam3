@@ -11,6 +11,11 @@ public class MovingPlatform : MonoBehaviour
     private float overTimePercent;
     private Vector3 start;
     private Vector3 end;
+    private Vector3 lastPosition;
+
+    private CharacterController playerController;
+    private Collider solidCollider;
+    private Collider triggerCollider;
 
     void Start()
     {
@@ -18,14 +23,40 @@ public class MovingPlatform : MonoBehaviour
         overTimePercent = 1.0f + (pauseTime / travelTime);
         start = pointA.position;
         end = pointB.position;
+        lastPosition = transform.position;
+
+        // Grab both the solid floor collider and the trigger collider
+        foreach (Collider col in GetComponents<Collider>())
+        {
+            if (col.isTrigger)
+                triggerCollider = col;
+            else
+                solidCollider = col;
+        }
     }
 
-    void FixedUpdate()
+    void Update()
     {
-        timer += Time.fixedDeltaTime;
+        timer += Time.deltaTime;
         float percent = timer / travelTime;
 
         transform.position = Vector3.Lerp(start, end, percent);
+
+        Vector3 platformDelta = transform.position - lastPosition;
+
+        if (playerController != null)
+        {
+            if (!IsPlayerStandingOnPlatform())
+            {
+                playerController = null;
+            }
+            else if (platformDelta != Vector3.zero)
+            {
+                playerController.Move(platformDelta);
+            }
+        }
+
+        lastPosition = transform.position;
 
         if (percent >= overTimePercent)
         {
@@ -36,19 +67,42 @@ public class MovingPlatform : MonoBehaviour
         }
     }
 
+    private bool IsPlayerStandingOnPlatform()
+    {
+        if (playerController == null || triggerCollider == null)
+            return false;
+
+        // 1. Must still overlap the trigger volume
+        if (!triggerCollider.bounds.Intersects(playerController.bounds))
+            return false;
+
+        // 2. Player's feet must be above (or within 0.15 units of) the solid top surface
+        if (solidCollider != null)
+        {
+            float platformTopY = solidCollider.bounds.max.y;
+            float playerFeetY = playerController.bounds.min.y;
+            if (playerFeetY < platformTopY - 0.15f)
+                return false;
+        }
+
+        return true;
+    }
+
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        CharacterController cc = other.GetComponentInParent<CharacterController>();
+        if (cc != null)
         {
-            other.transform.SetParent(transform);
+            playerController = cc;
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player"))
+        CharacterController cc = other.GetComponentInParent<CharacterController>();
+        if (cc != null && cc == playerController)
         {
-            other.transform.SetParent(null);
+            playerController = null;
         }
     }
 }

@@ -20,6 +20,13 @@ public class sloth_chorebar : MonoBehaviour
   private bool completeion = false;
     void Start()
     {
+
+        // object glow
+        foreach(Renderer r in GetComponentsInChildren<Renderer>())
+        {
+            r.material.EnableKeyword("_EMMISION");
+            r.material.SetColor("_EmmisionColor",Color.yellow*2.0f);
+        }
         if (choreList == null)
         //gets chores for the list
         {
@@ -58,6 +65,10 @@ if(progressBar != null)
                 if(progressBar != null)
                 {
                     progressBar.gameObject.SetActive(false);
+                    foreach(Renderer r in GetComponentsInChildren<Renderer>())
+                    {
+                        r.material.SetColor("_EmmisionColor", Color.black);
+                    }
                 }
                 if(holdPrompt != null)
                 {
