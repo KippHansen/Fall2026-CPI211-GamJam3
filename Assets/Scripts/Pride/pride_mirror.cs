@@ -14,11 +14,12 @@ public class pride_mirror : MonoBehaviour
     public float stareDelay = 1.5f;
 
     // damage variables
-    public float tickDamage=  25f;
+    public int tickDamage=  25;
 
     //current variables
     private PlayerHealth playerHealth;
     private float currentStareTime= 0f;
+    private float damageAccumulator = 0f;
 
 
 
@@ -52,7 +53,8 @@ public class pride_mirror : MonoBehaviour
         Ray eyeLine = new Ray(face.position,face.forward);
         // make the cast visible for testing
         Debug.DrawRay(eyeLine.origin, eyeLine.direction * raycastDistance ,Color.red);
-        isLooking = false;
+        
+        bool isLooking = false;
         if(Physics.Raycast(eyeLine, out RaycastHit hit, raycastDistance))
         {
             if(hit.collider.CompareTag(mirrorTag))
@@ -68,13 +70,18 @@ public class pride_mirror : MonoBehaviour
         if (!isLooking)
         {
             currentStareTime =0f;
-            Debug.Log("not taking damage");
+            damageAccumulator = 0f;
         }
     }
 
     private void drain()
     {
-         playerHealth.TakeDamage(tickDamage * Time.deltaTime);
-         Debug.Log("taking damage");
+         damageAccumulator += tickDamage * Time.deltaTime;
+        if (damageAccumulator >= 1f)
+        {
+            int damageToApply = Mathf.FloorToInt(damageAccumulator);
+            playerHealth.TakeDamage(damageToApply);
+            damageAccumulator -= damageToApply;
+        }
     }
 }

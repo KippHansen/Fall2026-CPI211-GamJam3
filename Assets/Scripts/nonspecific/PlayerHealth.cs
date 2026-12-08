@@ -4,19 +4,23 @@ using UnityEngine.SceneManagement;
 public class PlayerHealth : MonoBehaviour
 {
     [Header("Health Settings")]
-    [SerializeField] public float maxHealth = 200f;
-    [SerializeField] private float currentHealth;
+    [SerializeField] public int maxHealth = 200;
+    [SerializeField] public int currentHealth;
+
+    public Healthbar healthBar;
 
     void Start()
     {
         currentHealth = maxHealth;
+        healthBar.SetMaxHealth(maxHealth);
     }
 
-    public void TakeDamage(float amount)
+    public void TakeDamage(int amount)
     {
         currentHealth -= amount;
+        healthBar.SetHealth(currentHealth);
 
-        if (currentHealth <= 0f)
+        if (currentHealth <= 0)
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
