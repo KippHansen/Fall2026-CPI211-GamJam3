@@ -53,7 +53,6 @@ public class player_controller : MonoBehaviour
         tp_yaw = transform.eulerAngles.y;
         current_tp_distance = third_person_distance;
     }
-    
 
     void Update()
     {
@@ -101,13 +100,28 @@ public class player_controller : MonoBehaviour
 
         if (controller != null)
         {
-            bool isMoving = is_first_person ? (verticalInput > 0) : (Mathf.Abs(verticalInput) > 0.1f || Mathf.Abs(horizontalInput) > 0.1f);
+            if (is_first_person)
+            {
+                bool isMovingForward = verticalInput > 0.1f;
+                bool isMovingBackward = verticalInput < -0.1f;
+                bool isStrafing = Mathf.Abs(horizontalInput) > 0.1f && !isMovingForward && !isMovingBackward;
 
-            bool shouldRun = isMoving && isRunning;
-            bool shouldWalk = isMoving && !isRunning;
+                bool forwardOrStrafe = isMovingForward || isStrafing;
+                controller.SetBool("IsWalking", forwardOrStrafe && !isRunning);
+                controller.SetBool("IsRunning", forwardOrStrafe && isRunning);
 
-            controller.SetBool("IsWalking", shouldWalk);
-            controller.SetBool("IsRunning", shouldRun);
+                controller.SetBool("WalkBack", isMovingBackward && !isRunning);
+                controller.SetBool("RunBack", isMovingBackward && isRunning);
+            }
+            else
+            {
+                bool isMoving = Mathf.Abs(verticalInput) > 0.1f || Mathf.Abs(horizontalInput) > 0.1f;
+                controller.SetBool("IsWalking", isMoving && !isRunning);
+                controller.SetBool("IsRunning", isMoving && isRunning);
+
+                controller.SetBool("WalkBack", false);
+                controller.SetBool("RunBack", false);
+            }
         }
 
         #region Handles Jumping
@@ -141,6 +155,8 @@ public class player_controller : MonoBehaviour
             {
                 controller.SetBool("IsRunning", false);
                 controller.SetBool("IsWalking", false);
+                controller.SetBool("RunBack", false);
+                controller.SetBool("WalkBack", false);
             }
         }
 
