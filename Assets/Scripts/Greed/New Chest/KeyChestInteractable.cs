@@ -6,8 +6,14 @@ public class KeyChestInteractable : MonoBehaviour, IInteractable
     [SerializeField] private string OpenChestText = "[E] to Open";
     private Animator controller;
     private AudioSource audioSource;
-
     private bool IsOpen = false;
+
+    [Header("Audio Settings")]
+    [SerializeField] private AudioClip chestOpenSound;
+    [SerializeField] private float chestSoundDelay = 1.0f;
+    [SerializeField] private AudioClip gateOpenSound;
+
+    [Header("Gate Settings")]
     [SerializeField] private GameObject gateObject;
     [SerializeField] private float openDelay = 0.5f;
     [SerializeField] private bool disableGate = false;
@@ -17,34 +23,46 @@ public class KeyChestInteractable : MonoBehaviour, IInteractable
     void Start()
     {
         controller = GetComponentInChildren<Animator>();
-        audioSource = GetComponent<AudioSource>();
+        audioSource = GetComponentInChildren<AudioSource>();
     }
 
     public string InteractionText
     {
-        get
-        {
-            return !IsOpen ? OpenChestText : "";
-        }
+        get { return !IsOpen ? OpenChestText : ""; }
     }
 
     public void Interact()
     {
         if (IsOpen) return;
+
         IsOpen = true;
         controller.SetBool("IsOpen", IsOpen);
 
-        if (audioSource != null && audioSource.clip != null)
+        // Plays immediately when E is pressed (at the start of openDelay)
+        if (audioSource != null && gateOpenSound != null)
         {
-            audioSource.Play();
+            audioSource.PlayOneShot(gateOpenSound);
         }
 
+        // Plays after chestSoundDelay (1 second)
+        StartCoroutine(PlayDelayedChestSound());
         StartCoroutine(OpenChestAndGate());
+    }
+
+    private IEnumerator PlayDelayedChestSound()
+    {
+        yield return new WaitForSeconds(chestSoundDelay);
+
+        if (audioSource != null && chestOpenSound != null)
+        {
+            audioSource.PlayOneShot(chestOpenSound);
+        }
     }
 
     private IEnumerator OpenChestAndGate()
     {
         yield return new WaitForSeconds(openDelay);
+
         if (gateObject != null)
         {
             if (disableGate)
