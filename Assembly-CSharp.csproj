@@ -76,6 +76,7 @@
     <Compile Include="Assets\Scripts\nonspecific\Interactions\PlayerInteractions.cs" />
     <Compile Include="Assets\Scripts\User Interface\ScoreBoard.cs" />
     <Compile Include="Assets\Scripts\Greed\Old Chest\ChestEmpty.cs" />
+    <Compile Include="Assets\sloth_chorebar.cs" />
     <Compile Include="Assets\Scripts\nonspecific\death_plane.cs" />
     <Compile Include="Assets\Scripts\nonspecific\overtheshoulder.cs" />
     <Compile Include="Assets\Scripts\User Interface\Dialogue_script.cs" />
