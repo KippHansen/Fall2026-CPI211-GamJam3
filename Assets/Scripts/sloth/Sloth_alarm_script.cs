@@ -63,7 +63,7 @@ public class Sloth_alarm_script : MonoBehaviour
         }
          if (isRinging)
             {
-                transform.localPosition= originalpos + Random.insideUnitSphere * 0.05f ;
+                transform.localPosition= originalpos + Random.insideUnitSphere * 0.5f ;
                 if(inRange)
                 {
                    if(!Masheprompt && MashE != null)
