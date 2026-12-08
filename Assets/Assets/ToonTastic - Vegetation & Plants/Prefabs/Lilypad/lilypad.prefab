@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 4394608553253846741}
   - component: {fileID: 3079918073171139745}
   - component: {fileID: 231344954183520827}
-  - component: {fileID: 1143350182491641883}
   m_Layer: 0
   m_Name: Lilypad
   m_TagString: Untagged
@@ -27,13 +26,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5944565834387729124}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.26482925, z: -0, w: 0.9642954}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7443541736085570319}
-  m_LocalEulerAnglesHint: {x: 0, y: 30.714, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &3079918073171139745
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -91,28 +90,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &1143350182491641883
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5944565834387729124}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2534964839176971238, guid: b7e2ec112c8dd444ea054273843f12d7, type: 3}
 --- !u!1 &7784214025417300405
 GameObject:
   m_ObjectHideFlags: 0
@@ -123,6 +100,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7443541736085570319}
   - component: {fileID: 4304985947164547316}
+  - component: {fileID: 2405613773485291828}
   m_Layer: 0
   m_Name: lilypad
   m_TagString: Untagged
@@ -162,3 +140,24 @@ MonoBehaviour:
   pointB: {fileID: 0}
   travelTime: 0
   pauseTime: 0
+--- !u!65 &2405613773485291828
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7784214025417300405}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2, y: 0.20835078, z: 2}
+  m_Center: {x: 0, y: 0.069633305, z: 0}

@@ -49,6 +49,7 @@
     <Analyzer Include="/Applications/Unity/Hub/Editor/6000.3.24f1/Unity.app/Contents/Resources/BuildPipeline/Unity.SourceGenerators/Unity.UIToolkit.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
+<<<<<<< Updated upstream
     <Compile Include="Assets/Building assets/SnoozyRat/_Shared Assets/Demo Assets/Scripts/SR_DemoCharacterMaterialRandomizer.cs" />
     <Compile Include="Assets/Scripts/nonspecific/BowAnimationRelay.cs" />
     <Compile Include="Assets/Scripts/Pride/text_trigger.cs" />
@@ -107,6 +108,66 @@
     <Compile Include="Assets/Building assets/SnoozyRat/_Shared Assets/Demo Assets/Scripts/SR_DemoCharacterRotator.cs" />
     <Compile Include="Assets/Scripts/nonspecific/player_controller.cs" />
     <Compile Include="Assets/Scripts/sloth/Sloth_Conveyor_belt.cs" />
+=======
+    <Compile Include="Assets\Building assets\SnoozyRat\_Shared Assets\Demo Assets\Scripts\SR_DemoCharacterMaterialRandomizer.cs" />
+    <Compile Include="Assets\Scripts\nonspecific\BowAnimationRelay.cs" />
+    <Compile Include="Assets\Scripts\Pride\text_trigger.cs" />
+    <Compile Include="Assets\Scripts\User Interface\ScrollingText.cs" />
+    <Compile Include="Assets\Scripts\Pride\pride_mirror.cs" />
+    <Compile Include="Assets\Scripts\User Interface\Settings menu.cs" />
+    <Compile Include="Assets\Scripts\lust\RicardioAI.cs" />
+    <Compile Include="Assets\Scripts\sloth\Sloth_turret.cs" />
+    <Compile Include="Assets\Scripts\lust\RicardioSpawner.cs" />
+    <Compile Include="Assets\Scripts\User Interface\Pause.cs" />
+    <Compile Include="Assets\Scripts\Wrath\Door_Trigger.cs" />
+    <Compile Include="Assets\Scripts\User Interface\Score_script.cs" />
+    <Compile Include="Assets\Scripts\Pride\bad_ending_exit.cs" />
+    <Compile Include="Assets\Scripts\nonspecific\Interactions\PlayerInteractions.cs" />
+    <Compile Include="Assets\Scripts\User Interface\ScoreBoard.cs" />
+    <Compile Include="Assets\Scripts\Greed\Old Chest\ChestEmpty.cs" />
+    <Compile Include="Assets\sloth_chorebar.cs" />
+    <Compile Include="Assets\Scripts\nonspecific\death_plane.cs" />
+    <Compile Include="Assets\Scripts\nonspecific\overtheshoulder.cs" />
+    <Compile Include="Assets\Scripts\User Interface\Dialogue_script.cs" />
+    <Compile Include="Assets\Scripts\Pride\key_pride.cs" />
+    <Compile Include="Assets\Scripts\sloth\Sloth_dog_Script.cs" />
+    <Compile Include="Assets\Scripts\User Interface\MainMenu.cs" />
+    <Compile Include="Assets\Scripts\nonspecific\Interactions\IInteractable.cs" />
+    <Compile Include="Assets\Scripts\User Interface\PlayerCameraLoader.cs" />
+    <Compile Include="Assets\Art\Animations\Kevin Iglesias\Human Animations\Scripts\SpineProxy.cs" />
+    <Compile Include="Assets\Scripts\nonspecific\Cameramove.cs" />
+    <Compile Include="Assets\Scripts\User Interface\InstructionPopup.cs" />
+    <Compile Include="Assets\Scripts\Greed\New Chest\ChestInteractable.cs" />
+    <Compile Include="Assets\Scripts\Move_level.cs" />
+    <Compile Include="Assets\Scripts\User Interface\Healthbar.cs" />
+    <Compile Include="Assets\Scripts\envy\EnvyTrapTrigger.cs" />
+    <Compile Include="Assets\Scripts\nonspecific\Devtools.cs" />
+    <Compile Include="Assets\HardCourseDeath.cs" />
+    <Compile Include="Assets\Scripts\nonspecific\PlayerHealth.cs" />
+    <Compile Include="Assets\Scripts\nonspecific\win_plane.cs" />
+    <Compile Include="Assets\Scripts\Pride\door_pride.cs" />
+    <Compile Include="Assets\Scripts\lust\Arrow.cs" />
+    <Compile Include="Assets\Scripts\Greed\New Chest\TrapChestInteractable.cs" />
+    <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
+    <Compile Include="Assets\Scripts\gluttony\monster_spawner.cs" />
+    <Compile Include="Assets\Scripts\nonspecific\MovingPlatform.cs" />
+    <Compile Include="Assets\Scripts\sloth\Sloth_ChoreList.cs" />
+    <Compile Include="Assets\Scripts\sloth\Sloth_alarm_script.cs" />
+    <Compile Include="Assets\Scripts\Greed\New Chest\KeyChestInteractable.cs" />
+    <Compile Include="Assets\Scripts\Greed\Old Chest\ChestGate.cs" />
+    <Compile Include="Assets\Scripts\User Interface\PersistantMusic.cs" />
+    <Compile Include="Assets\Scripts\nonspecific\Interactions\TestInteractable.cs" />
+    <Compile Include="Assets\Scripts\gluttony\text_trigger.cs" />
+    <Compile Include="Assets\Scripts\Pride\good_ending.cs" />
+    <Compile Include="Assets\Scripts\lust\Bow.cs" />
+    <Compile Include="Assets\Scripts\gluttony\shadow_follower.cs" />
+    <Compile Include="Assets\Scripts\envy\GhostRunner.cs" />
+    <Compile Include="Assets\Scripts\Greed\Old Chest\GreedTrapChest.cs" />
+    <Compile Include="Assets\Scripts\nonspecific\player_spawner.cs" />
+    <Compile Include="Assets\Building assets\SnoozyRat\_Shared Assets\Demo Assets\Scripts\SR_DemoCharacterRotator.cs" />
+    <Compile Include="Assets\Scripts\nonspecific\player_controller.cs" />
+    <Compile Include="Assets\Scripts\sloth\Sloth_Conveyor_belt.cs" />
+>>>>>>> Stashed changes
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets/TextMesh Pro/Shaders/TMPro.cginc" />
