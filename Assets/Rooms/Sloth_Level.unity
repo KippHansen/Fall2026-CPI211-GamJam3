@@ -5157,7 +5157,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sloth_alarm_script
   neededpresses: 5
-  timeBetweenAlarms: 8
+  timeBetweenAlarms: 10
   inRange: 0
   isRinging: 0
   quiet: {r: 1, g: 1, b: 1, a: 1}
@@ -7624,7 +7624,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd4d4c3c4f3d5684e9260dec3b0edecb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::sloth_chorebar
-  timeToComplete: 3
+  timeToComplete: 2
   interactKey: 101
   choreList: {fileID: 1014301824}
   choretext: {fileID: 1717319254}
@@ -11426,6 +11426,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4332045132603170129, guid: 9984b9eb267919d489d4171a725f7449, type: 3}
+      propertyPath: gravity
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: 7209604587252088336, guid: 9984b9eb267919d489d4171a725f7449, type: 3}
       propertyPath: healthBar
       value: 
@@ -16152,7 +16156,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd4d4c3c4f3d5684e9260dec3b0edecb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::sloth_chorebar
-  timeToComplete: 3
+  timeToComplete: 2
   interactKey: 101
   choreList: {fileID: 1014301824}
   choretext: {fileID: 981730335}
@@ -17710,7 +17714,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sloth_alarm_script
   neededpresses: 5
-  timeBetweenAlarms: 8
+  timeBetweenAlarms: 10
   inRange: 0
   isRinging: 0
   quiet: {r: 1, g: 1, b: 1, a: 1}
@@ -18952,7 +18956,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd4d4c3c4f3d5684e9260dec3b0edecb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::sloth_chorebar
-  timeToComplete: 3
+  timeToComplete: 2
   interactKey: 101
   choreList: {fileID: 1014301824}
   choretext: {fileID: 1084377718}
@@ -22253,7 +22257,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sloth_alarm_script
   neededpresses: 5
-  timeBetweenAlarms: 8
+  timeBetweenAlarms: 10
   inRange: 0
   isRinging: 0
   quiet: {r: 1, g: 1, b: 1, a: 1}
@@ -22697,7 +22701,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 683439972297373991, guid: 585f379b507df1944adb8132189409c9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 72.7
+      value: 72.84
       objectReference: {fileID: 0}
     - target: {fileID: 683439972297373991, guid: 585f379b507df1944adb8132189409c9, type: 3}
       propertyPath: m_LocalPosition.y
@@ -22705,7 +22709,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 683439972297373991, guid: 585f379b507df1944adb8132189409c9, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -78.23
+      value: -77.59
       objectReference: {fileID: 0}
     - target: {fileID: 683439972297373991, guid: 585f379b507df1944adb8132189409c9, type: 3}
       propertyPath: m_LocalRotation.w
@@ -23730,7 +23734,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd4d4c3c4f3d5684e9260dec3b0edecb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::sloth_chorebar
-  timeToComplete: 4
+  timeToComplete: 2
   interactKey: 101
   choreList: {fileID: 1014301824}
   choretext: {fileID: 602041722}
