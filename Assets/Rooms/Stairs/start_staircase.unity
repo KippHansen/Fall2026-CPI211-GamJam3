@@ -1663,6 +1663,10 @@ PrefabInstance:
       value: Win_Screen
       objectReference: {fileID: 0}
     - target: {fileID: 8550293419392052694, guid: 5ba0f11e09b6d4422aa40060d67d3646, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: f90b1eec4d896634eaa1811775e79e29, type: 3}
+    - target: {fileID: 8550293419392052694, guid: 5ba0f11e09b6d4422aa40060d67d3646, type: 3}
       propertyPath: OutputAudioMixerGroup
       value: 
       objectReference: {fileID: 8088297163465081635, guid: b62f4cf94a47c47f8899880a9da28515, type: 2}
