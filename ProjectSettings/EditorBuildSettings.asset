@@ -12,8 +12,8 @@ EditorBuildSettings:
     path: Assets/Rooms/Stairs/start_staircase.unity
     guid: b503f4783286a4373a103336cec94d5a
   - enabled: 1
-    path: Assets/Rooms/Pride_Level.unity
-    guid: d2bf03c32035649cb8576497bc10cd1e
+    path: Assets/Rooms/Sloth_Level.unity
+    guid: 0a3df9558adb0144f809adcf745a7d77
   - enabled: 1
     path: Assets/Rooms/Stairs/staircase_1.unity
     guid: d94ce4a4d7d5a459da105b2907dce110
@@ -45,8 +45,8 @@ EditorBuildSettings:
     path: Assets/Rooms/Stairs/staircase_6.unity
     guid: 907103c876d934b7d8e52befe7ddd0d4
   - enabled: 1
-    path: Assets/Rooms/Sloth_Level.unity
-    guid: 0a3df9558adb0144f809adcf745a7d77
+    path: Assets/Rooms/Pride_Level.unity
+    guid: d2bf03c32035649cb8576497bc10cd1e
   - enabled: 1
     path: Assets/Rooms/UI/Win_Screen.unity
     guid: 4182498425d3c4ebfae2b6fb485c250f

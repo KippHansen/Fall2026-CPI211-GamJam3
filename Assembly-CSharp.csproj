@@ -76,6 +76,7 @@
     <Compile Include="Assets/Scripts/User Interface/PlayerCameraLoader.cs" />
     <Compile Include="Assets/Art/Animations/Kevin Iglesias/Human Animations/Scripts/SpineProxy.cs" />
     <Compile Include="Assets/Scripts/nonspecific/Cameramove.cs" />
+    <Compile Include="Assets/Scripts/User Interface/InstructionPopup.cs" />
     <Compile Include="Assets/Scripts/Greed/New Chest/ChestInteractable.cs" />
     <Compile Include="Assets/Scripts/Move_level.cs" />
     <Compile Include="Assets/Scripts/User Interface/Healthbar.cs" />
