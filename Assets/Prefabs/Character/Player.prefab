@@ -277,6 +277,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractions
   Range: 2
+  eyeOrigin: {fileID: 2577482007818860058}
   LayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -295,6 +296,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::player_health
   maxHealth: 200
   currentHealth: 0
+  healthBar: {fileID: 0}
 --- !u!1 &8371931187675678891
 GameObject:
   m_ObjectHideFlags: 0
