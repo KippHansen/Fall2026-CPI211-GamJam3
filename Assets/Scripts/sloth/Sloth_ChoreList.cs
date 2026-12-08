@@ -26,6 +26,10 @@ public class Sloth_ChoreList : MonoBehaviour
    // to block the player from leaving early
    public GameObject exitBarrier;
 
+   // music and  sounds
+   public AudioSource winSound;
+   public AudioSource bgmSource;
+
 void Start()
     {
         
@@ -43,16 +47,16 @@ void Start()
             winPanel.SetActive(false);
         }
         if(CactusText != null ) {
-            CactusText.text = "-Cactus";
+            CactusText.text = "-water the Cactus";
         }
         if(GuitarText.text != null ) {
-            GuitarText.text = "-Guitar";
+            GuitarText.text = "-Practice guitar";
         }
         if(toothbrushText != null ) {
-            toothbrushText.text = "-ToothBrush";
+            toothbrushText.text = "-Brush your teeth";
         }
         if(green_plantText != null ) {
-            CactusText.text = "-Green plant";
+            green_plantText.text = "-Water the green plant";
         }
     }
 
@@ -77,45 +81,13 @@ public void Update()
     }
      
 
-    void OnTriggerEnter(Collider other)
+    
+        public void checkChore(TMP_Text choreText)
     {
-        switch (other.tag)
+        if(choreText != null)
         {
-            case "cactus":
-            if(CactusText!= null)
-                {
-                    CactusText.text = "<s>-Cactus</s>";
-                    checkChore(other.gameObject);
-                    
-                }
-                    break;
-                case "Guitar":
-                if(GuitarText != null)
-                {
-                    GuitarText.text = "<s>-Guitar</s>"; 
-                    checkChore(other.gameObject);
-                }
-                    break;
-
-                case "toothbrush":
-                if(toothbrushText != null)
-                {
-                    toothbrushText.text = "<s>toothbrush</s>";
-                    checkChore(other.gameObject);
-                }
-                    break;
-                    
-                    case "green_plant":
-                if(green_plantText != null)
-                {
-                    green_plantText.text = "<s>green_plant</s>";
-                    checkChore(other.gameObject);
-                }
-                    break;
-                }
+            choreText.text = "<s>" + choreText.text+ "<s>";
         }
-        public void checkChore(GameObject other)
-    {
         if(ding != null)
         {
             ding.Play();
@@ -130,6 +102,7 @@ public void Update()
     IEnumerator Win()
     {           
          winPanel.SetActive(true);
+         winSound.Play();
 
         yield return new WaitForSeconds(3f);
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex+1);

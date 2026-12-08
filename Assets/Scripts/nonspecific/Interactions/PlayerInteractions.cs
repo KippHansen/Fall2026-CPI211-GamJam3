@@ -4,41 +4,47 @@ using TMPro;
 public class PlayerInteractions : MonoBehaviour
 {
     [SerializeField] private float Range = 5f;
+    [SerializeField] private Transform eyeOrigin; // Drag your face/eye object here
     [SerializeField] private LayerMask LayerMask;
-
     [SerializeField] private TMP_Text InteractionText;
 
-    private Camera mainCamera;
     private Animator controller;
 
     private void Start()
     {
-        mainCamera = Camera.main;
         controller = GetComponentInChildren<Animator>();
     }
 
     private void Update()
     {
+        if (Time.timeScale == 0f) return;
         HandleRaycasting();
     }
 
     private void HandleRaycasting()
-    {        
-        RaycastHit hit;
-        if (!Physics.Raycast(mainCamera.transform.position, mainCamera.transform.forward, out hit, Range, LayerMask))
-        return;
+    {
+        if (eyeOrigin == null || InteractionText == null) return;
 
-        if (!hit.collider.TryGetComponent(out IInteractable interactable))
+        // Aims where the camera is looking, starting from your eye/face object
+        Camera activeCam = Camera.main;
+        Vector3 aimDirection = activeCam != null ? activeCam.transform.forward : eyeOrigin.forward;
+
+        if (Physics.Raycast(eyeOrigin.position, aimDirection, out RaycastHit hit, Range, LayerMask, QueryTriggerInteraction.Ignore))
         {
-            InteractionText.text = "";
-            return;
+            IInteractable interactable = hit.collider.GetComponentInParent<IInteractable>();
+            if (interactable != null)
+            {
+                InteractionText.text = interactable.InteractionText;
+
+                if (Input.GetKeyDown(KeyCode.E))
+                {
+                    if (controller != null) controller.SetTrigger("Interact");
+                    interactable.Interact();
+                }
+                return;
+            }
         }
 
-        InteractionText.text = interactable.InteractionText;
-        if (Input.GetKeyDown(KeyCode.E))
-        {
-            controller.SetTrigger("Interact");
-            interactable.Interact();
-        }
+        InteractionText.text = "";
     }
 }

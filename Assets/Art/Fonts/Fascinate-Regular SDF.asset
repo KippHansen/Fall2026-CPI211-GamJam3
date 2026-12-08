@@ -2796,7 +2796,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Ambient: 0.5
+    - _Ambient: 0.232
     - _Bevel: 0.5
     - _BevelClamp: 0
     - _BevelOffset: 0
@@ -2806,8 +2806,8 @@ Material:
     - _BumpOutline: 0
     - _ColorMask: 15
     - _CullMode: 0
-    - _Diffuse: 0.5
-    - _FaceDilate: 0
+    - _Diffuse: 0.634
+    - _FaceDilate: 0.16
     - _FaceShininess: 0
     - _FaceUVSpeedX: 0
     - _FaceUVSpeedY: 0
@@ -2827,13 +2827,13 @@ Material:
     - _PerspectiveFilter: 0.875
     - _Reflectivity: 10
     - _ScaleRatioA: 0.93333334
-    - _ScaleRatioB: 0.7583333
-    - _ScaleRatioC: 0.7583333
+    - _ScaleRatioB: 0.609
+    - _ScaleRatioC: 0.609
     - _ScaleX: 1
     - _ScaleY: 1
     - _ShaderFlags: 0
     - _Sharpness: 0
-    - _SpecularPower: 2
+    - _SpecularPower: 3.95
     - _Stencil: 0
     - _StencilComp: 8
     - _StencilOp: 0

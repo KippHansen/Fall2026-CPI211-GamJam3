@@ -27,6 +27,7 @@ public class Bow : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f) return;
         UpdateCrosshair();
 
         if (Input.GetMouseButtonDown(0) && Time.time >= nextFireTime)

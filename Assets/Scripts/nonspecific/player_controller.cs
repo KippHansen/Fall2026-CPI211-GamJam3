@@ -2,27 +2,47 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-
 [RequireComponent(typeof(CharacterController))]
 public class player_controller : MonoBehaviour
 {
     private Animator controller;
+
+    [Header("Cameras")]
     public Camera player_camera;
+    public Camera third_person_camera;
+
+    [Header("Movement Settings")]
     public float walk_speed;
     public float run_speed;
     public float jump_power;
     public float gravity;
 
+    [Header("First-Person Look Settings")]
     public float look_speed = 2f;
     public float look_x_limit = 45f;
 
+    [Header("Third-Person Camera Settings")]
+    public Vector3 third_person_offset = new Vector3(0f, 1.5f, 0f);
+    public float third_person_distance = 5.0f;
+    public float third_person_min_pitch = -20f;
+    public float third_person_max_pitch = 70f;
+    public float turn_smooth_speed = 10f;
+
+    [Header("Third-Person Wall Collision")]
+    [Tooltip("Set this to everything EXCEPT your Player layer so the camera doesn't collide with yourself")]
+    public LayerMask camera_collision_layers = ~0;
+    public float camera_collision_radius = 0.25f;
+    public float min_camera_distance = 0.6f;
+    public float camera_collision_smooth = 15f;
+
     Vector3 move_direction = Vector3.zero;
     float rotation_x = 0;
-
+    float tp_yaw = 0f;
+    float tp_pitch = 15f;
+    float current_tp_distance;
     public bool can_move = true;
-
+    private bool is_first_person = true;
     CharacterController character_controller;
-
 
     void Start()
     {
@@ -30,46 +50,75 @@ public class player_controller : MonoBehaviour
         controller = GetComponentInChildren<Animator>();
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        tp_yaw = transform.eulerAngles.y;
+        current_tp_distance = third_person_distance;
     }
+    
 
     void Update()
     {
-    if (Time.timeScale == 0f) return;
-        #region Handles Movment
-        Vector3 forward = transform.TransformDirection(Vector3.forward);
-        Vector3 right = transform.TransformDirection(Vector3.right);
+        if (Time.timeScale == 0f) return;
 
-        // Press Left Shift to run
+        // Automatically matches whichever camera your Settings menu enables
+        if (player_camera != null)
+        {
+            is_first_person = player_camera.enabled && player_camera.gameObject.activeInHierarchy;
+        }
+
+        #region Handles Movement
+        float verticalInput = can_move ? Input.GetAxis("Vertical") : 0f;
+        float horizontalInput = can_move ? Input.GetAxis("Horizontal") : 0f;
+
         bool isRunning = Input.GetKey(KeyCode.LeftShift);
-        float curSpeedX = can_move ? (isRunning ? run_speed : walk_speed) * Input.GetAxis("Vertical") : 0;
-        float curSpeedY = can_move ? (isRunning ? run_speed : walk_speed) * Input.GetAxis("Horizontal") : 0;
+        float currentSpeed = isRunning ? run_speed : walk_speed;
         float movementDirectionY = move_direction.y;
-        move_direction = (forward * curSpeedX) + (right * curSpeedY);
 
+        if (is_first_person)
+        {
+            Vector3 forward = transform.TransformDirection(Vector3.forward);
+            Vector3 right = transform.TransformDirection(Vector3.right);
+            move_direction = (forward * (currentSpeed * verticalInput)) + (right * (currentSpeed * horizontalInput));
+        }
+        else
+        {
+            Vector3 inputDir = new Vector3(horizontalInput, 0f, verticalInput).normalized;
+
+            if (inputDir.magnitude >= 0.1f && third_person_camera != null)
+            {
+                float targetAngle = Mathf.Atan2(inputDir.x, inputDir.z) * Mathf.Rad2Deg + third_person_camera.transform.eulerAngles.y;
+                Quaternion targetRotation = Quaternion.Euler(0f, targetAngle, 0f);
+                transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, turn_smooth_speed * Time.deltaTime);
+
+                Vector3 moveDir = targetRotation * Vector3.forward;
+                move_direction = moveDir * currentSpeed;
+            }
+            else
+            {
+                move_direction = Vector3.zero;
+            }
+        }
         #endregion
-        if (controller != null) 
-    {
-        // Check if there is any forward/backward input
-        bool isMovingForward = Input.GetAxis("Vertical") > 0;
-        
-        bool shouldRun = isMovingForward && isRunning;
-        bool shouldWalk = isMovingForward && !isRunning;
-        
-        // Update your Animator parameters
-        controller.SetBool("IsWalking", shouldWalk);
-        controller.SetBool("IsRunning", shouldRun);
-    }
+
+        if (controller != null)
+        {
+            bool isMoving = is_first_person ? (verticalInput > 0) : (Mathf.Abs(verticalInput) > 0.1f || Mathf.Abs(horizontalInput) > 0.1f);
+
+            bool shouldRun = isMoving && isRunning;
+            bool shouldWalk = isMoving && !isRunning;
+
+            controller.SetBool("IsWalking", shouldWalk);
+            controller.SetBool("IsRunning", shouldRun);
+        }
 
         #region Handles Jumping
         if (character_controller.isGrounded)
         {
-            // Keep a slight downward force so isGrounded stays reliably true
             if (movementDirectionY < 0)
                 movementDirectionY = -2f;
 
             if (Input.GetButton("Jump") && can_move)
             {
-                controller.SetTrigger("Jump");
+                if (controller != null) controller.SetTrigger("Jump");
                 movementDirectionY = jump_power;
             }
         }
@@ -81,7 +130,6 @@ public class player_controller : MonoBehaviour
         move_direction.y = movementDirectionY;
         #endregion
 
-        // Move FIRST so character_controller.isGrounded updates for this frame
         character_controller.Move(move_direction * Time.deltaTime);
 
         if (controller != null)
@@ -96,22 +144,64 @@ public class player_controller : MonoBehaviour
             }
         }
 
-
         #region Handles Rotation
-        
         if (can_move)
         {
-            rotation_x += -Input.GetAxis("Mouse Y") * look_speed;
-            rotation_x = Mathf.Clamp(rotation_x, -look_x_limit, look_x_limit);
-           player_camera.transform.localRotation = Quaternion.Euler(rotation_x, 0, 0);
-            transform.rotation *= Quaternion.Euler(0, Input.GetAxis("Mouse X") * look_speed, 0);
+            if (is_first_person)
+            {
+                rotation_x += -Input.GetAxis("Mouse Y") * look_speed;
+                rotation_x = Mathf.Clamp(rotation_x, -look_x_limit, look_x_limit);
+                if (player_camera != null)
+                {
+                    player_camera.transform.localRotation = Quaternion.Euler(rotation_x, 0, 0);
+                }
+                transform.rotation *= Quaternion.Euler(0, Input.GetAxis("Mouse X") * look_speed, 0);
+            }
+            else
+            {
+                tp_yaw += Input.GetAxis("Mouse X") * look_speed;
+                tp_pitch -= Input.GetAxis("Mouse Y") * look_speed;
+                tp_pitch = Mathf.Clamp(tp_pitch, third_person_min_pitch, third_person_max_pitch);
+            }
         }
         else
-         {
-        move_direction = Vector3.zero; 
-         }
-
+        {
+            move_direction = Vector3.zero;
+        }
         #endregion
     }
-}
 
+    void LateUpdate()
+    {
+        if (!is_first_person && third_person_camera != null)
+        {
+            Quaternion rotation = Quaternion.Euler(tp_pitch, tp_yaw, 0f);
+            Vector3 pivotPosition = transform.position + third_person_offset;
+            Vector3 direction = -(rotation * Vector3.forward);
+            float targetDistance = third_person_distance;
+
+            if (Physics.SphereCast(
+                pivotPosition,
+                camera_collision_radius,
+                direction,
+                out RaycastHit hit,
+                third_person_distance,
+                camera_collision_layers,
+                QueryTriggerInteraction.Ignore))
+            {
+                targetDistance = Mathf.Clamp(hit.distance - camera_collision_radius, min_camera_distance, third_person_distance);
+            }
+            if (targetDistance < current_tp_distance)
+            {
+                current_tp_distance = targetDistance;
+            }
+            else
+            {
+                current_tp_distance = Mathf.Lerp(current_tp_distance, targetDistance, camera_collision_smooth * Time.deltaTime);
+            }
+
+            third_person_camera.transform.position = pivotPosition + (direction * current_tp_distance);
+            third_person_camera.transform.LookAt(pivotPosition);
+        }
+    }
+}

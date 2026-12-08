@@ -5,47 +5,56 @@ using UnityEngine.SceneManagement;
 public class pride_mirror : MonoBehaviour
 {
     //raycasting variables
-    public Transform playerCamera;
+    public Transform face;
     public float raycastDistance = 15f;
     public string mirrorTag = "Mirror";
 
     // variable that sets how long before the player takes damage
     bool isLooking;
     public float stareDelay = 1.5f;
-    // health variables
-    public float tickDamage=  25f;
-    public float maxHealth = 200f;
+
+    // damage variables
+    public int tickDamage=  25;
 
     //current variables
-    private float currentHealth;
+    private PlayerHealth playerHealth;
     private float currentStareTime= 0f;
+    private float damageAccumulator = 0f;
 
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        currentHealth = maxHealth;
-        if(playerCamera == null && Camera.main !=null)
+        playerHealth = GetComponentInParent<PlayerHealth>();
+        if (face == null)
         {
-            playerCamera = Camera.main.transform;
-        }        
+            Transform foundFace = transform.Find("face");
+            if (foundFace != null)
+            {
+                face = foundFace;
+            }
+            else
+            {
+                Debug.LogWarning("Assign the 'face' Transform in the Inspector on " + gameObject.name);
+            }
+        }       
     }
 
     // Update is called once per frame
     void Update()
     {
-        if ( playerCamera == null)
+        if ( face == null)
         {
             return;
 
         }
         //CreateS a raycast at the pov cameras position and facing forward
-        Ray eyeLine = new Ray(playerCamera.position,playerCamera.forward);
+        Ray eyeLine = new Ray(face.position,face.forward);
         // make the cast visible for testing
         Debug.DrawRay(eyeLine.origin, eyeLine.direction * raycastDistance ,Color.red);
-        isLooking = false;
-        Debug.Log("no longer taking damage");
+        
+        bool isLooking = false;
         if(Physics.Raycast(eyeLine, out RaycastHit hit, raycastDistance))
         {
             if(hit.collider.CompareTag(mirrorTag))
@@ -61,17 +70,18 @@ public class pride_mirror : MonoBehaviour
         if (!isLooking)
         {
             currentStareTime =0f;
+            damageAccumulator = 0f;
         }
     }
 
     private void drain()
     {
-         currentHealth -= tickDamage * Time.deltaTime;
-         Debug.Log("taking damage");
-
-        if (currentHealth <= 0f)
+         damageAccumulator += tickDamage * Time.deltaTime;
+        if (damageAccumulator >= 1f)
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            int damageToApply = Mathf.FloorToInt(damageAccumulator);
+            playerHealth.TakeDamage(damageToApply);
+            damageAccumulator -= damageToApply;
         }
     }
 }

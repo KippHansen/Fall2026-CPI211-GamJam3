@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &923664727898127174
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2577482007818860058}
+  m_Layer: 0
+  m_Name: face
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2577482007818860058
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 923664727898127174}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.513, z: 0.29}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7526363430943032876}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7188445101165839277
 GameObject:
   m_ObjectHideFlags: 0
@@ -149,6 +180,7 @@ GameObject:
   - component: {fileID: 9089214557783636090}
   - component: {fileID: 4332045132603170129}
   - component: {fileID: -3067260248086347637}
+  - component: {fileID: 7209604587252088336}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -172,6 +204,7 @@ Transform:
   - {fileID: 8038861055866694360}
   - {fileID: 3512683710064094528}
   - {fileID: 5921008161114765162}
+  - {fileID: 2577482007818860058}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!143 &9089214557783636090
@@ -212,12 +245,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::player_controller
   player_camera: {fileID: 2778778633409796376}
+  third_person_camera: {fileID: 5456307864573886377}
   walk_speed: 6
   run_speed: 12
   jump_power: 8
   gravity: 20
   look_speed: 2
   look_x_limit: 45
+  third_person_offset: {x: 0, y: 1.5, z: 0}
+  third_person_distance: 5
+  third_person_min_pitch: -20
+  third_person_max_pitch: 70
+  turn_smooth_speed: 10
+  camera_collision_layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  camera_collision_radius: 0.25
+  min_camera_distance: 0.6
+  camera_collision_smooth: 15
   can_move: 1
 --- !u!114 &-3067260248086347637
 MonoBehaviour:
@@ -236,6 +281,20 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   InteractionText: {fileID: 0}
+--- !u!114 &7209604587252088336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8245654060357733907}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 783eb78aa815c402b94cc9bb24be24d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::player_health
+  maxHealth: 200
+  currentHealth: 0
 --- !u!1 &8371931187675678891
 GameObject:
   m_ObjectHideFlags: 0
@@ -395,7 +454,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e4e9e6062f111df4a81fd0e8e1695fdf, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.031
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: e4e9e6062f111df4a81fd0e8e1695fdf, type: 3}
       propertyPath: m_LocalPosition.y
