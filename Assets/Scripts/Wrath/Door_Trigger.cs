@@ -33,7 +33,7 @@ IEnumerator  OnTriggerEnter(Collider other)
                      Time.timeScale = 1f;
                      Cursor.lockState = CursorLockMode.None;
                      Cursor.visible = true;
-                     SceneManager.LoadSceneAsync("Win_Screen");
+                     SceneManager.LoadSceneAsync("Staircase_4");
                 }else
                 {
              yield return new WaitForSeconds(3.0f);
