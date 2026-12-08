@@ -1816,7 +1816,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 626225498204825914, guid: be3558f7ef7484da094329359f484914, type: 3}
       propertyPath: nextSceneName
-      value: Lust_Level
+      value: Lust_agaiin
       objectReference: {fileID: 0}
     - target: {fileID: 1540301538379458430, guid: be3558f7ef7484da094329359f484914, type: 3}
       propertyPath: m_LocalScale.x
@@ -7197,7 +7197,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 264014022013126958, guid: e7cf68df506164636a4f54570358929b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -4.9418902
+      value: -4.92
       objectReference: {fileID: 0}
     - target: {fileID: 264014022013126958, guid: e7cf68df506164636a4f54570358929b, type: 3}
       propertyPath: m_AnchoredPosition.y

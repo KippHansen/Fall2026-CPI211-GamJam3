@@ -36,6 +36,9 @@ EditorBuildSettings:
     path: Assets/Rooms/Stairs/Staircase_4.unity
     guid: 5df97eaa6b29c44f6af5557c0b8f45e7
   - enabled: 1
+    path: Assets/Rooms/Lust_agaiin.unity
+    guid: 63ec4b10a789f7442a4715e7c258455e
+  - enabled: 1
     path: Assets/Rooms/Stairs/staircase_5.unity
     guid: 3719984065801479b9ecbe457e82075d
   - enabled: 1
