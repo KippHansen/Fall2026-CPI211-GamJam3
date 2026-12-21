@@ -51,6 +51,9 @@ EditorBuildSettings:
     path: Assets/Rooms/Pride_Level.unity
     guid: d2bf03c32035649cb8576497bc10cd1e
   - enabled: 1
+    path: Assets/Rooms/Stairs/win_staircase.unity
+    guid: 19306b0dfedee416784fb87f178dec6c
+  - enabled: 1
     path: Assets/Rooms/UI/Win_Screen.unity
     guid: 4182498425d3c4ebfae2b6fb485c250f
   - enabled: 1
